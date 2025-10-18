@@ -1,0 +1,446 @@
+{
+    "brand": {
+        "name": "Salsabil",
+        "tagline": "Authentic Falafel & Shawarma in Berlin",
+        "logoAlt": "Salsabil Restaurant Logo",
+        "colors": {
+            "primary": "#D97706",
+            "secondary": "#F59E0B",
+            "accent": "#EF4444",
+            "background": "#FEF3C7",
+            "foreground": "#1F2937"
+        },
+        "fonts": {
+            "heading": "Inter",
+            "body": "Inter"
+        },
+        "hero": {
+            "title": "Welcome to Salsabil",
+            "subtitle": "Experience the authentic taste of Middle Eastern cuisine with our fresh falafel, delicious shawarma, and traditional mezze. Located in the heart of Berlin, we bring you the finest flavors of the Middle East with a modern touch.",
+            "imagePath": "https://www.pankow-weissensee-prenzlauerberg.berlin/system/files/styles/visitberlin_bleed_header_visitberlin_desktop_2x/private/image/Salsabil2.jpg?h=71976bb4&itok=na-TKtbd"
+        }
+    },
+    "business": {
+        "cuisine": [
+            "Falafel",
+            "Shawarma",
+            "Middle Eastern",
+            "Vegetarian",
+            "Halal",
+            "Mezze",
+            "Traditional",
+            "Authentic"
+        ],
+        "phone": "+491792994488",
+        "email": "salsabil.2-salim@web.de",
+        "address": {
+            "street": "Wörther Str. 16",
+            "city": "Berlin",
+            "postalCode": "10405",
+            "country": "Germany"
+        },
+        "timezone": "Europe/Berlin",
+        "currency": "EUR",
+        "googleMapsUrl": "https://maps.google.com/?q=Wörther+Str.+16,+10405+Berlin"
+    },
+    "hours": {
+        "slotMinutes": 30,
+        "defaultDurationMinutes": 90,
+        "bookingHorizonDays": 30,
+        "minPartySize": 1,
+        "maxPartySize": 8,
+        "week": {
+            "monday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "22:00"
+            },
+            "tuesday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "22:00"
+            },
+            "wednesday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "22:00"
+            },
+            "thursday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "22:00"
+            },
+            "friday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "23:00"
+            },
+            "saturday": {
+                "isOpen": true,
+                "openTime": "11:00",
+                "closeTime": "23:00"
+            },
+            "sunday": {
+                "isOpen": true,
+                "openTime": "12:00",
+                "closeTime": "21:00"
+            }
+        },
+        "closedDates": []
+    },
+    "booking": {
+        "allowJoinTables": true,
+        "requirePhone": true,
+        "consentLabel": "I agree to the privacy policy and terms of service",
+        "emailTemplates": {
+            "pending": "Reservation Pending - Salsabil",
+            "confirmed": "Reservation Confirmed - Salsabil",
+            "cancelled": "Reservation Cancelled - Salsabil",
+            "adminNotification": "New Reservation - Salsabil"
+        }
+    },
+    "menu": {
+        "sections": [
+            {
+                "id": "falafel",
+                "title": "Falafel Specialties",
+                "items": [
+                    {
+                        "id": "falafel-plate",
+                        "name": "Falafel Plate",
+                        "description": "6 crispy falafel balls with hummus, tahini, fresh vegetables, and pita bread",
+                        "price": 12.50,
+                        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb4f2015a4f98919d08b6f4/2d8b0062-2d93-11eb-810a-aeebfbd40570_sa_sabil.jpeg",
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "falafel-wrap",
+                        "name": "Falafel Wrap",
+                        "description": "4 falafel balls wrapped in fresh pita with lettuce, tomatoes, onions, and tahini sauce",
+                        "price": 8.90,
+                        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb4f2015a4f98919d08b6f4/2d8b0062-2d93-11eb-810a-aeebfbd40570_sa_sabil.jpeg",
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "falafel-burger",
+                        "name": "Falafel Burger",
+                        "description": "3 falafel patties in a sesame bun with lettuce, tomato, and garlic sauce",
+                        "price": 10.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "falafel-salad",
+                        "name": "Falafel Salad",
+                        "description": "Mixed greens with 4 falafel balls, tahini dressing, and fresh vegetables",
+                        "price": 11.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    }
+                ]
+            },
+            {
+                "id": "shawarma",
+                "title": "Shawarma & Grilled Meats",
+                "items": [
+                    {
+                        "id": "chicken-shawarma",
+                        "name": "Chicken Shawarma",
+                        "description": "Tender marinated chicken with garlic sauce, pickles, and fresh vegetables",
+                        "price": 14.90,
+                        "image": "https://imageproxy.wolt.com/menu/menu-images/5fb4f2015a4f98919d08b6f4/2d8b0062-2d93-11eb-810a-aeebfbd40570_sa_sabil.jpeg",
+                        "isVegetarian": false,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "lamb-shawarma",
+                        "name": "Lamb Shawarma",
+                        "description": "Slow-cooked lamb with tahini sauce, onions, and parsley",
+                        "price": 16.90,
+                        "isVegetarian": false,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "mixed-shawarma",
+                        "name": "Mixed Shawarma",
+                        "description": "Combination of chicken and lamb with garlic sauce and fresh vegetables",
+                        "price": 17.90,
+                        "isVegetarian": false,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "beef-kebab",
+                        "name": "Beef Kebab",
+                        "description": "Grilled beef cubes with onions, tomatoes, and garlic sauce",
+                        "price": 15.90,
+                        "isVegetarian": false,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    }
+                ]
+            },
+            {
+                "id": "appetizers",
+                "title": "Appetizers & Mezze",
+                "items": [
+                    {
+                        "id": "hummus",
+                        "name": "Hummus",
+                        "description": "Creamy chickpea dip with olive oil and pita bread",
+                        "price": 6.50,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "baba-ganoush",
+                        "name": "Baba Ganoush",
+                        "description": "Smoky eggplant dip with tahini and olive oil",
+                        "price": 7.50,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "moutabal",
+                        "name": "Moutabal",
+                        "description": "Grilled eggplant with tahini, lemon, and garlic",
+                        "price": 7.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "fattoush",
+                        "name": "Fattoush Salad",
+                        "description": "Mixed greens with crispy pita, tomatoes, cucumbers, and sumac dressing",
+                        "price": 8.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "tabbouleh",
+                        "name": "Tabbouleh",
+                        "description": "Fresh parsley salad with tomatoes, bulgur, and lemon dressing",
+                        "price": 7.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    }
+                ]
+            },
+            {
+                "id": "soups",
+                "title": "Soups & Stews",
+                "items": [
+                    {
+                        "id": "lentil-soup",
+                        "name": "Lentil Soup",
+                        "description": "Traditional red lentil soup with cumin and lemon",
+                        "price": 5.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "chicken-soup",
+                        "name": "Chicken Soup",
+                        "description": "Homemade chicken soup with vegetables and herbs",
+                        "price": 6.90,
+                        "isVegetarian": false,
+                        "isVegan": false,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "mujadara",
+                        "name": "Mujadara",
+                        "description": "Rice and lentils with caramelized onions and spices",
+                        "price": 9.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    }
+                ]
+            },
+            {
+                "id": "desserts",
+                "title": "Desserts",
+                "items": [
+                    {
+                        "id": "baklava",
+                        "name": "Baklava",
+                        "description": "Layered pastry with nuts and honey syrup",
+                        "price": 4.90,
+                        "isVegetarian": true,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "knafeh",
+                        "name": "Knafeh",
+                        "description": "Sweet cheese pastry with syrup and pistachios",
+                        "price": 5.90,
+                        "isVegetarian": true,
+                        "isVegan": false,
+                        "isGlutenFree": false,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "muhallabia",
+                        "name": "Muhallabia",
+                        "description": "Rose water pudding with pistachios",
+                        "price": 4.50,
+                        "isVegetarian": true,
+                        "isVegan": false,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    }
+                ]
+            },
+            {
+                "id": "beverages",
+                "title": "Beverages",
+                "items": [
+                    {
+                        "id": "fresh-juice",
+                        "name": "Fresh Orange Juice",
+                        "description": "Freshly squeezed orange juice",
+                        "price": 4.50,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "mint-tea",
+                        "name": "Mint Tea",
+                        "description": "Traditional Moroccan mint tea",
+                        "price": 3.50,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "turkish-coffee",
+                        "name": "Turkish Coffee",
+                        "description": "Traditional strong coffee with cardamom",
+                        "price": 3.90,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "ayran",
+                        "name": "Ayran",
+                        "description": "Refreshing yogurt drink with salt",
+                        "price": 3.90,
+                        "isVegetarian": true,
+                        "isVegan": false,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    },
+                    {
+                        "id": "fresh-lemonade",
+                        "name": "Fresh Lemonade",
+                        "description": "Homemade lemonade with mint",
+                        "price": 4.20,
+                        "isVegetarian": true,
+                        "isVegan": true,
+                        "isGlutenFree": true,
+                        "isSpicy": false
+                    }
+                ]
+            }
+        ]
+    },
+    "gallery": {
+        "images": [
+            {
+                "id": "hero-1",
+                "src": "https://imageproxy.wolt.com/menu/menu-images/5fb4f2015a4f98919d08b6f4/2d8b0062-2d93-11eb-810a-aeebfbd40570_sa_sabil.jpeg",
+                "alt": "Fresh falafel and shawarma",
+                "caption": "Our signature dishes"
+            },
+            {
+                "id": "interior-1",
+                "src": "https://img.restaurantguru.com/r7ae-image-Salsabil-2.jpg",
+                "alt": "Restaurant interior",
+                "caption": "Cozy dining atmosphere"
+            },
+            {
+                "id": "food-1",
+                "src": "https://img.restaurantguru.com/r530-Salsabil-2-dishes-2022-11-1.jpg",
+                "alt": "Fresh ingredients",
+                "caption": "Fresh ingredients daily"
+            }
+        ]
+    },
+    "seo": {
+        "title": "Salsabil - Authentic Middle Eastern Restaurant in Berlin | Falafel & Shawarma",
+        "description": "Experience authentic Middle Eastern cuisine at Salsabil in Berlin. Fresh falafel, delicious shawarma, traditional mezze, and authentic flavors. Halal, vegetarian-friendly, and family-owned restaurant in the heart of Berlin.",
+        "keywords": [
+            "falafel",
+            "shawarma",
+            "middle eastern",
+            "berlin",
+            "restaurant",
+            "halal",
+            "vegetarian",
+            "mezze",
+            "authentic",
+            "traditional",
+            "falafel berlin",
+            "shawarma berlin",
+            "middle eastern food berlin",
+            "halal restaurant berlin",
+            "vegetarian restaurant berlin",
+            "salsabil",
+            "wörther strasse",
+            "prenzlauer berg"
+        ],
+        "ogImage": "https://imageproxy.wolt.com/menu/menu-images/5fb4f2015a4f98919d08b6f4/2d8b0062-2d93-11eb-810a-aeebfbd40570_sa_sabil.jpeg"
+    },
+    "social": {
+        "instagram": "https://instagram.com/salsabil_berlin",
+        "facebook": "https://facebook.com/salsabilberlin"
+    },
+    "legal": {
+        "privacyPolicy": "https://salsabil.com/privacy",
+        "termsOfService": "https://salsabil.com/terms",
+        "imprint": "https://salsabil.com/imprint"
+    },
+    "features": {
+        "newsletterStorage": "local",
+        "turnstileEnabled": false,
+        "rateLimitTokens": 60
+    }
+}
