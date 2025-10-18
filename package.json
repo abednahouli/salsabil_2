@@ -11,7 +11,9 @@
         "test": "jest",
         "test:watch": "jest --watch",
         "test:e2e": "playwright test",
-        "seed": "tsx scripts/seed.ts"
+        "seed": "tsx scripts/seed.ts",
+        "clear": "tsx scripts/clear-firestore.ts",
+        "reset": "tsx scripts/reset-firestore.ts"
     },
     "dependencies": {
         "@hookform/resolvers": "^3.3.0",

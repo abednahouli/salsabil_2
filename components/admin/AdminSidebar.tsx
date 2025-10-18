@@ -8,10 +8,8 @@ import {
     Calendar,
     Users,
     Settings,
-    Table,
     Clock,
     BarChart3,
-    FileText,
     Menu,
     Utensils,
 } from 'lucide-react'
@@ -22,8 +20,6 @@ const navigation = [
     { name: 'Menu', href: '/admin/menu', icon: Utensils },
     { name: 'Calendar', href: '/admin/calendar', icon: BarChart3 },
     { name: 'Availability', href: '/admin/availability', icon: Clock },
-    { name: 'Tables', href: '/admin/tables', icon: Table },
-    { name: 'Blackouts', href: '/admin/blackouts', icon: FileText },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
     { name: 'Users', href: '/admin/users', icon: Users },
 ]

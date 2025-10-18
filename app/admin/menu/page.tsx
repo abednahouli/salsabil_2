@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Plus, Edit, Trash2, Eye } from 'lucide-react'
 import { SiteConfig } from '@/types/config'
+import Image from 'next/image'
 
 export default function AdminMenu() {
     const [config, setConfig] = useState<SiteConfig | null>(null)
@@ -124,6 +125,24 @@ export default function AdminMenu() {
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {section.items.map((item) => (
                                     <div key={item.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
+                                        {/* Product Image */}
+                                        {item.image && (
+                                            <div className="mb-3">
+                                                <div className="w-full h-32 rounded-lg overflow-hidden bg-gray-100">
+                                                    <Image
+                                                        src={item.image}
+                                                        alt={item.name}
+                                                        width={300}
+                                                        height={128}
+                                                        className="w-full h-full object-cover"
+                                                        onError={(e) => {
+                                                            e.currentTarget.style.display = 'none'
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        )}
+
                                         <div className="flex items-start justify-between mb-2">
                                             <h4 className="font-medium text-gray-900">{item.name}</h4>
                                             <span className="text-lg font-bold text-green-600">€{item.price.toFixed(2)}</span>

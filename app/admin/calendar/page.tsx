@@ -32,7 +32,7 @@ export default function AdminCalendar() {
         }
     }
 
-    const updateReservationStatus = async (id: string, status: string) => {
+    const updateReservationStatus = async (id: string, status: 'pending' | 'confirmed' | 'cancelled' | 'no-show') => {
         try {
             const response = await fetch(`/api/admin/reservations/${id}`, {
                 method: 'PATCH',
@@ -290,7 +290,7 @@ export default function AdminCalendar() {
                 <div className="space-y-6">
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-lg">Today's Reservations</CardTitle>
+                            <CardTitle className="text-lg">Today&apos;s Reservations</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <div className="space-y-3">
@@ -325,7 +325,7 @@ export default function AdminCalendar() {
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center">
                                         <Clock className="h-4 w-4 mr-2 text-blue-500" />
-                                        <span className="text-sm">Today's Bookings</span>
+                                        <span className="text-sm">Today&apos;s Bookings</span>
                                     </div>
                                     <span className="font-bold">{todayReservations.length}</span>
                                 </div>

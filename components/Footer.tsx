@@ -157,6 +157,14 @@ export default function Footer() {
                             </li>
                             <li>
                                 <a
+                                    href="/about"
+                                    className="text-gray-400 hover:text-orange-500 transition-colors"
+                                >
+                                    About Us
+                                </a>
+                            </li>
+                            <li>
+                                <a
                                     href="#reservation"
                                     className="text-gray-400 hover:text-orange-500 transition-colors"
                                 >

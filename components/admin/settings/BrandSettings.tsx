@@ -17,12 +17,21 @@ export default function BrandSettings({ config, onChange }: BrandSettingsProps) 
     }
 
     const handleNestedChange = (parent: keyof BrandConfig, field: string, value: any) => {
-        onChange({
-            [parent]: {
-                ...config[parent],
-                [field]: value,
-            },
-        })
+        const parentValue = config[parent]
+        if (typeof parentValue === 'object' && parentValue !== null) {
+            onChange({
+                [parent]: {
+                    ...parentValue,
+                    [field]: value,
+                },
+            })
+        } else {
+            onChange({
+                [parent]: {
+                    [field]: value,
+                },
+            })
+        }
     }
 
     return (

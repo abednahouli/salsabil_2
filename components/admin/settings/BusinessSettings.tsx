@@ -17,12 +17,21 @@ export default function BusinessSettings({ config, onChange }: BusinessSettingsP
     }
 
     const handleNestedChange = (parent: keyof BusinessConfig, field: string, value: any) => {
-        onChange({
-            [parent]: {
-                ...config[parent],
-                [field]: value,
-            },
-        })
+        const parentValue = config[parent]
+        if (typeof parentValue === 'object' && parentValue !== null) {
+            onChange({
+                [parent]: {
+                    ...parentValue,
+                    [field]: value,
+                },
+            })
+        } else {
+            onChange({
+                [parent]: {
+                    [field]: value,
+                },
+            })
+        }
     }
 
     const handleCuisineChange = (index: number, value: string) => {

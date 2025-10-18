@@ -8,7 +8,7 @@ function getTransporter() {
     return transporter
   }
 
-  transporter = nodemailer.createTransporter({
+  transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT || '587'),
     secure: false,
@@ -101,7 +101,7 @@ export function generateReservationEmailHTML(reservation: Reservation, type: 'pe
         </div>
 
         ${type === 'pending' ? `
-          <p>Your reservation is pending confirmation. We will contact you shortly to confirm your table.</p>
+          <p>Your reservation is pending confirmation. We will contact you shortly to confirm your reservation.</p>
           <p>If you need to make any changes, please call us at +491792994488.</p>
         ` : type === 'confirmed' ? `
           <p>Your reservation has been confirmed! We look forward to welcoming you to Salsabil.</p>

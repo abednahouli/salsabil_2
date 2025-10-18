@@ -17,12 +17,21 @@ export default function HoursSettings({ config, onChange }: HoursSettingsProps) 
     }
 
     const handleNestedChange = (parent: keyof HoursConfig, field: string, value: any) => {
-        onChange({
-            [parent]: {
-                ...config[parent],
-                [field]: value,
-            },
-        })
+        const parentValue = config[parent]
+        if (typeof parentValue === 'object' && parentValue !== null) {
+            onChange({
+                [parent]: {
+                    ...parentValue,
+                    [field]: value,
+                },
+            })
+        } else {
+            onChange({
+                [parent]: {
+                    [field]: value,
+                },
+            })
+        }
     }
 
     const handleDayChange = (day: string, field: string, value: any) => {

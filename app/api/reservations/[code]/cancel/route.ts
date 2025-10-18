@@ -2,14 +2,14 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminDb } from '@/lib/firebase-admin'
 import { getSiteConfig } from '@/lib/config'
 import { sendEmail, generateReservationEmailHTML } from '@/lib/email'
-import { ApiResponse } from '@/types/config'
+import { ApiResponse, Reservation } from '@/types/config'
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const { code } = params
+    const { code } = await params
 
     // Find reservation by code
     const reservationsSnapshot = await adminDb
@@ -54,8 +54,13 @@ export async function POST(
     const config = getSiteConfig()
 
     // Send cancellation email to customer
+    const cancelledReservation = {
+      id: doc.id,
+      ...reservationData,
+      status: 'cancelled'
+    } as Reservation
     const customerEmailHTML = generateReservationEmailHTML(
-      { id: doc.id, ...reservationData, status: 'cancelled' },
+      cancelledReservation,
       'cancelled'
     )
     await sendEmail({

@@ -1,4 +1,4 @@
-import { getTimeSlots, isDateInClosedDates, isTimeInBlackout } from '../../lib/utils'
+import { getTimeSlots, isDateInClosedDates } from '../../lib/utils'
 
 describe('Availability Utils', () => {
   describe('getTimeSlots', () => {
@@ -30,30 +30,5 @@ describe('Availability Utils', () => {
     })
   })
 
-  describe('isTimeInBlackout', () => {
-    it('should return true for times within blackout', () => {
-      const blackouts = [{
-        startDate: '2024-01-01',
-        endDate: '2024-01-01',
-        startTime: '14:00',
-        endTime: '16:00'
-      }]
-      
-      expect(isTimeInBlackout('2024-01-01', '15:00', blackouts)).toBe(true)
-      expect(isTimeInBlackout('2024-01-01', '14:30', blackouts)).toBe(true)
-    })
-
-    it('should return false for times outside blackout', () => {
-      const blackouts = [{
-        startDate: '2024-01-01',
-        endDate: '2024-01-01',
-        startTime: '14:00',
-        endTime: '16:00'
-      }]
-      
-      expect(isTimeInBlackout('2024-01-01', '13:00', blackouts)).toBe(false)
-      expect(isTimeInBlackout('2024-01-01', '17:00', blackouts)).toBe(false)
-    })
-  })
 })
 

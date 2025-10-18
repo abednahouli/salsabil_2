@@ -143,26 +143,6 @@ export interface FeatureConfig {
   rateLimitTokens: number
 }
 
-export interface Table {
-  id: string
-  name: string
-  capacity: number
-  isActive: boolean
-  createdAt: Date
-  updatedAt: Date
-}
-
-export interface Blackout {
-  id: string
-  title: string
-  startDate: string
-  endDate: string
-  startTime: string
-  endTime: string
-  reason: string
-  createdAt: Date
-  updatedAt: Date
-}
 
 export interface Reservation {
   id: string
@@ -174,7 +154,6 @@ export interface Reservation {
   date: string
   time: string
   duration: number
-  tableId?: string
   status: 'pending' | 'confirmed' | 'cancelled' | 'no-show'
   specialRequests?: string
   createdAt: Date

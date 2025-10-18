@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { formatCurrency } from '@/lib/utils'
 import Footer from '@/components/Footer'
+import Link from 'next/link'
 
 interface MenuItem {
     id: string
@@ -76,23 +77,23 @@ export default function MenuPage() {
                 <div className="container mx-auto px-4 py-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-4">
-                            <a href="/" className="text-2xl font-bold text-orange-600">
+                            <Link href="/" className="text-2xl font-bold text-orange-600">
                                 Salsabil
-                            </a>
+                            </Link>
                         </div>
                         <nav className="hidden md:flex items-center space-x-6">
-                            <a href="/" className="text-gray-600 hover:text-orange-600 transition-colors">
+                            <Link href="/" className="text-gray-600 hover:text-orange-600 transition-colors">
                                 Home
-                            </a>
-                            <a href="/#menu" className="text-gray-600 hover:text-orange-600 transition-colors">
+                            </Link>
+                            <Link href="/#menu" className="text-gray-600 hover:text-orange-600 transition-colors">
                                 Menu
-                            </a>
-                            <a href="/#reservation" className="text-gray-600 hover:text-orange-600 transition-colors">
+                            </Link>
+                            <Link href="/#reservation" className="text-gray-600 hover:text-orange-600 transition-colors">
                                 Reservations
-                            </a>
-                            <a href="/#contact" className="text-gray-600 hover:text-orange-600 transition-colors">
+                            </Link>
+                            <Link href="/#contact" className="text-gray-600 hover:text-orange-600 transition-colors">
                                 Contact
-                            </a>
+                            </Link>
                         </nav>
                     </div>
                 </div>

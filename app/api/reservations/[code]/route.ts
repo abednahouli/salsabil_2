@@ -4,10 +4,10 @@ import { ApiResponse, Reservation } from '@/types/config'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { code: string } }
+  { params }: { params: Promise<{ code: string }> }
 ) {
   try {
-    const { code } = params
+    const { code } = await params
 
     // Find reservation by code
     const reservationsSnapshot = await adminDb
@@ -28,14 +28,14 @@ export async function GET(
     }
 
     const doc = reservationsSnapshot.docs[0]
-    const reservation: Reservation = {
+    const reservation = {
       id: doc.id,
       ...doc.data(),
       createdAt: doc.data().createdAt.toDate(),
       updatedAt: doc.data().updatedAt.toDate(),
       confirmedAt: doc.data().confirmedAt?.toDate(),
       cancelledAt: doc.data().cancelledAt?.toDate(),
-    }
+    } as Reservation
 
     const response: ApiResponse = {
       ok: true,

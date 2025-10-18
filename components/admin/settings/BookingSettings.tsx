@@ -18,12 +18,21 @@ export default function BookingSettings({ config, onChange }: BookingSettingsPro
     }
 
     const handleNestedChange = (parent: keyof BookingConfig, field: string, value: any) => {
-        onChange({
-            [parent]: {
-                ...config[parent],
-                [field]: value,
-            },
-        })
+        const parentValue = config[parent]
+        if (typeof parentValue === 'object' && parentValue !== null) {
+            onChange({
+                [parent]: {
+                    ...parentValue,
+                    [field]: value,
+                },
+            })
+        } else {
+            onChange({
+                [parent]: {
+                    [field]: value,
+                },
+            })
+        }
     }
 
     return (
@@ -38,7 +47,7 @@ export default function BookingSettings({ config, onChange }: BookingSettingsPro
                             checked={config.allowJoinTables}
                             onCheckedChange={(checked) => handleChange('allowJoinTables', checked)}
                         />
-                        <Label>Allow joining tables for larger parties</Label>
+                        <Label>Allow joining reservations for larger parties</Label>
                     </div>
 
                     <div className="flex items-center space-x-2">

@@ -129,7 +129,7 @@ export default function Contact() {
     }
 
     return (
-        <section className="py-20 bg-white">
+        <section id="contact" className="py-20 bg-white">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
@@ -221,7 +221,7 @@ export default function Contact() {
                             <CardContent>
                                 {success && (
                                     <div className="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-                                        Thank you for your message! We'll get back to you soon.
+                                        Thank you for your message! We&apos;ll get back to you soon.
                                     </div>
                                 )}
 
@@ -288,6 +288,41 @@ export default function Contact() {
                                 </form>
                             </CardContent>
                         </Card>
+                    </div>
+                </div>
+
+                {/* Map Section */}
+                <div className="mt-16 max-w-4xl mx-auto">
+                    <div className="text-center mb-8">
+                        <h3 className="text-2xl font-bold text-gray-900 mb-4">Find Us</h3>
+                        <p className="text-gray-600">Visit us at our location in Berlin</p>
+                    </div>
+                    <div className="bg-white rounded-lg overflow-hidden shadow-lg">
+                        <div className="relative w-full h-96">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2427.123456789!2d13.4169576!3d52.5361592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a84e016283336b%3A0xc23e60d3b3442c1b!2sSalsabil%202.!5e0!3m2!1sen!2sde!4v1234567890123!5m2!1sen!2sde"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                title="Salsabil Restaurant Location"
+                            ></iframe>
+                        </div>
+                        <div className="p-4 bg-gray-50">
+                            <div className="text-center">
+                                <a
+                                    href="https://www.google.com/maps/place/Salsabil+2./@52.5361592,13.4169576,17z/data=!3m1!4b1!4m6!3m5!1s0x47a84e016283336b:0xc23e60d3b3442c1b!8m2!3d52.5361592!4d13.4195325!16s%2Fg%2F1tnqg03q?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw%3D%3D"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 text-orange-600 hover:text-orange-700 font-medium"
+                                >
+                                    <MapPin className="h-4 w-4" />
+                                    Open in Google Maps
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -45,49 +45,7 @@ async function seedDatabase() {
 
     console.log('✅ Settings created')
 
-    // 2. Create tables
-    console.log('🪑 Creating tables...')
-    const tables = [
-      { name: 'Table 1', capacity: 2, isActive: true },
-      { name: 'Table 2', capacity: 2, isActive: true },
-      { name: 'Table 3', capacity: 2, isActive: true },
-      { name: 'Table 4', capacity: 4, isActive: true },
-      { name: 'Table 5', capacity: 4, isActive: true },
-      { name: 'Table 6', capacity: 4, isActive: true },
-      { name: 'Table 7', capacity: 6, isActive: true },
-      { name: 'Table 8', capacity: 8, isActive: true },
-    ]
-
-    for (const table of tables) {
-      await db.collection('tables').add({
-        ...table,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      })
-    }
-
-    console.log('✅ Tables created')
-
-    // 3. Create blackout for next Monday
-    console.log('🚫 Creating blackout...')
-    const nextMonday = new Date()
-    nextMonday.setDate(nextMonday.getDate() + (1 + 7 - nextMonday.getDay()) % 7)
-    const blackoutDate = nextMonday.toISOString().split('T')[0]
-
-    await db.collection('blackouts').add({
-      title: 'Staff Meeting',
-      startDate: blackoutDate,
-      endDate: blackoutDate,
-      startTime: '15:00',
-      endTime: '17:00',
-      reason: 'Weekly staff meeting',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    })
-
-    console.log('✅ Blackout created')
-
-    // 4. Create sample reservations
+    // 2. Create sample reservations
     console.log('📅 Creating sample reservations...')
     const today = new Date()
     const tomorrow = new Date(today)
@@ -145,7 +103,7 @@ async function seedDatabase() {
 
     console.log('✅ Sample reservations created')
 
-    // 5. Create admin user
+    // 3. Create admin user
     console.log('👤 Creating admin user...')
     const adminEmail = process.env.ADMIN_EMAIL || 'salsabil.2-salim@web.de'
     const tempPassword = 'TempPassword123!'
@@ -177,7 +135,7 @@ async function seedDatabase() {
       }
     }
 
-    // 6. Create audit log entry
+    // 4. Create audit log entry
     console.log('📋 Creating audit log...')
     await db.collection('auditLogs').add({
       action: 'publish',

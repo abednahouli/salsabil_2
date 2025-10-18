@@ -70,20 +70,6 @@ export function isDateInClosedDates(date: string, closedDates: string[]): boolea
   return closedDates.includes(date)
 }
 
-export function isTimeInBlackout(
-  date: string,
-  time: string,
-  blackouts: Array<{ startDate: string; endDate: string; startTime: string; endTime: string }>
-): boolean {
-  const reservationDateTime = new Date(`${date}T${time}`)
-  
-  return blackouts.some(blackout => {
-    const blackoutStart = new Date(`${blackout.startDate}T${blackout.startTime}`)
-    const blackoutEnd = new Date(`${blackout.endDate}T${blackout.endTime}`)
-    
-    return reservationDateTime >= blackoutStart && reservationDateTime <= blackoutEnd
-  })
-}
 
 export function getWeekdayName(date: string): string {
   const d = new Date(date)

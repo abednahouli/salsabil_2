@@ -2,13 +2,23 @@
 
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Calendar, Users, Clock, TrendingUp } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Calendar, Users, Clock, TrendingUp, RefreshCw } from 'lucide-react'
 
 interface DashboardStats {
     todayReservations: number
     weekReservations: number
     pendingReservations: number
-    totalTables: number
+    todayTrend: number
+    weekTrend: number
+    recentReservations: Array<{
+        id: string
+        customerName: string
+        date: string
+        time: string
+        status: string
+        partySize: number
+    }>
 }
 
 export default function AdminDashboard() {
@@ -16,18 +26,43 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        // TODO: Fetch real stats from API
-        // For now, show mock data
-        setTimeout(() => {
-            setStats({
-                todayReservations: 12,
-                weekReservations: 45,
-                pendingReservations: 3,
-                totalTables: 8,
-            })
-            setLoading(false)
-        }, 1000)
+        fetchDashboardStats()
     }, [])
+
+    const fetchDashboardStats = async () => {
+        try {
+            const response = await fetch('/api/admin/dashboard')
+            const data = await response.json()
+
+            if (data.ok) {
+                setStats(data.data)
+            } else {
+                console.error('Failed to fetch dashboard stats:', data.error)
+                // Fallback to mock data if API fails
+                setStats({
+                    todayReservations: 0,
+                    weekReservations: 0,
+                    pendingReservations: 0,
+                    todayTrend: 0,
+                    weekTrend: 0,
+                    recentReservations: []
+                })
+            }
+        } catch (error) {
+            console.error('Error fetching dashboard stats:', error)
+            // Fallback to mock data if API fails
+            setStats({
+                todayReservations: 0,
+                weekReservations: 0,
+                pendingReservations: 0,
+                todayTrend: 0,
+                weekTrend: 0,
+                recentReservations: []
+            })
+        } finally {
+            setLoading(false)
+        }
+    }
 
     if (loading) {
         return (
@@ -50,21 +85,32 @@ export default function AdminDashboard() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-                <p className="text-gray-600">Welcome to the Salsabil admin panel</p>
+            <div className="flex items-center justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+                    <p className="text-gray-600">Welcome to the Salsabil admin panel</p>
+                </div>
+                <Button
+                    onClick={fetchDashboardStats}
+                    disabled={loading}
+                    variant="outline"
+                    className="flex items-center gap-2"
+                >
+                    <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                    Refresh
+                </Button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Today's Reservations</CardTitle>
+                        <CardTitle className="text-sm font-medium">Today&apos;s Reservations</CardTitle>
                         <Calendar className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stats?.todayReservations}</div>
-                        <p className="text-xs text-muted-foreground">
-                            +2 from yesterday
+                        <p className={`text-xs ${(stats?.todayTrend ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            {(stats?.todayTrend ?? 0) >= 0 ? '+' : ''}{stats?.todayTrend ?? 0}% from yesterday
                         </p>
                     </CardContent>
                 </Card>
@@ -76,8 +122,8 @@ export default function AdminDashboard() {
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{stats?.weekReservations}</div>
-                        <p className="text-xs text-muted-foreground">
-                            +12% from last week
+                        <p className={`text-xs ${(stats?.weekTrend ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            {(stats?.weekTrend ?? 0) >= 0 ? '+' : ''}{stats?.weekTrend ?? 0}% from last week
                         </p>
                     </CardContent>
                 </Card>
@@ -95,18 +141,6 @@ export default function AdminDashboard() {
                     </CardContent>
                 </Card>
 
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Tables</CardTitle>
-                        <Users className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{stats?.totalTables}</div>
-                        <p className="text-xs text-muted-foreground">
-                            Available for booking
-                        </p>
-                    </CardContent>
-                </Card>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -116,33 +150,33 @@ export default function AdminDashboard() {
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-medium">John Doe</p>
-                                    <p className="text-sm text-gray-600">Today, 7:00 PM</p>
+                            {stats?.recentReservations && stats.recentReservations.length > 0 ? (
+                                stats.recentReservations.map((reservation) => (
+                                    <div key={reservation.id} className="flex items-center justify-between">
+                                        <div>
+                                            <p className="font-medium">{reservation.customerName}</p>
+                                            <p className="text-sm text-gray-600">
+                                                {new Date(reservation.date).toLocaleDateString()}, {reservation.time}
+                                            </p>
+                                            <p className="text-xs text-gray-500">
+                                                Party of {reservation.partySize}
+                                            </p>
+                                        </div>
+                                        <span className={`px-2 py-1 text-xs rounded-full ${reservation.status === 'confirmed'
+                                            ? 'bg-green-100 text-green-800'
+                                            : reservation.status === 'pending'
+                                                ? 'bg-yellow-100 text-yellow-800'
+                                                : 'bg-red-100 text-red-800'
+                                            }`}>
+                                            {reservation.status.charAt(0).toUpperCase() + reservation.status.slice(1)}
+                                        </span>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="text-center py-8 text-gray-500">
+                                    <p>No recent reservations</p>
                                 </div>
-                                <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
-                                    Confirmed
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-medium">Jane Smith</p>
-                                    <p className="text-sm text-gray-600">Tomorrow, 6:30 PM</p>
-                                </div>
-                                <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">
-                                    Pending
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-medium">Mike Johnson</p>
-                                    <p className="text-sm text-gray-600">Tomorrow, 8:00 PM</p>
-                                </div>
-                                <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
-                                    Confirmed
-                                </span>
-                            </div>
+                            )}
                         </div>
                     </CardContent>
                 </Card>
@@ -160,10 +194,6 @@ export default function AdminDashboard() {
                             <button className="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
                                 <div className="font-medium">Update Settings</div>
                                 <div className="text-sm text-gray-600">Modify restaurant configuration</div>
-                            </button>
-                            <button className="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
-                                <div className="font-medium">Manage Tables</div>
-                                <div className="text-sm text-gray-600">Add or modify table configurations</div>
                             </button>
                         </div>
                     </CardContent>

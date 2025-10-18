@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -14,17 +14,9 @@ interface TimeSlot {
     available: boolean
     reservations: number
     capacity: number
+    totalGuests: number
 }
 
-interface Blackout {
-    id: string
-    title: string
-    startDate: string
-    endDate: string
-    startTime: string
-    endTime: string
-    reason: string
-}
 
 export default function AdminAvailability() {
     const [selectedDate, setSelectedDate] = useState(() => {
@@ -36,24 +28,9 @@ export default function AdminAvailability() {
         return `${year}-${month}-${day}`
     })
     const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([])
-    const [blackouts, setBlackouts] = useState<Blackout[]>([])
     const [loading, setLoading] = useState(true)
-    const [showBlackoutForm, setShowBlackoutForm] = useState(false)
-    const [newBlackout, setNewBlackout] = useState({
-        title: '',
-        startDate: '',
-        endDate: '',
-        startTime: '',
-        endTime: '',
-        reason: ''
-    })
 
-    useEffect(() => {
-        fetchAvailabilityData()
-        fetchBlackouts()
-    }, [selectedDate])
-
-    const fetchAvailabilityData = async () => {
+    const fetchAvailabilityData = useCallback(async () => {
         try {
             setLoading(true)
             const response = await fetch(`/api/availability?date=${selectedDate}&partySize=1`)
@@ -92,69 +69,12 @@ export default function AdminAvailability() {
         } finally {
             setLoading(false)
         }
-    }
+    }, [selectedDate])
 
-    const fetchBlackouts = async () => {
-        try {
-            const response = await fetch('/api/admin/blackouts')
-            const data = await response.json()
+    useEffect(() => {
+        fetchAvailabilityData()
+    }, [selectedDate, fetchAvailabilityData])
 
-            if (data.ok) {
-                setBlackouts(data.data.blackouts || [])
-            }
-        } catch (error) {
-            console.error('Error fetching blackouts:', error)
-        }
-    }
-
-    const createBlackout = async () => {
-        try {
-            const response = await fetch('/api/admin/blackouts', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(newBlackout),
-            })
-
-            const data = await response.json()
-
-            if (data.ok) {
-                setNewBlackout({
-                    title: '',
-                    startDate: '',
-                    endDate: '',
-                    startTime: '',
-                    endTime: '',
-                    reason: ''
-                })
-                setShowBlackoutForm(false)
-                fetchBlackouts()
-            }
-        } catch (error) {
-            console.error('Error creating blackout:', error)
-        }
-    }
-
-    const deleteBlackout = async (id: string) => {
-        if (!confirm('Are you sure you want to delete this blackout?')) {
-            return
-        }
-
-        try {
-            const response = await fetch(`/api/admin/blackouts/${id}`, {
-                method: 'DELETE',
-            })
-
-            const data = await response.json()
-
-            if (data.ok) {
-                setBlackouts(prev => prev.filter(blackout => blackout.id !== id))
-            }
-        } catch (error) {
-            console.error('Error deleting blackout:', error)
-        }
-    }
 
     const getAvailabilityStats = () => {
         const availableSlots = timeSlots.filter(slot => slot.available).length
@@ -186,10 +106,6 @@ export default function AdminAvailability() {
                     <p className="text-gray-600">Manage table availability and time slots</p>
                 </div>
                 <div className="flex space-x-2">
-                    <Button variant="outline" onClick={() => setShowBlackoutForm(!showBlackoutForm)}>
-                        <Calendar className="h-4 w-4 mr-2" />
-                        Set Blackout
-                    </Button>
                     <Button>
                         <Settings className="h-4 w-4 mr-2" />
                         Settings
@@ -221,81 +137,6 @@ export default function AdminAvailability() {
                 </CardContent>
             </Card>
 
-            {/* Blackout Form */}
-            {showBlackoutForm && (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Create Blackout Period</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <Label htmlFor="blackout-title">Title</Label>
-                                <Input
-                                    id="blackout-title"
-                                    value={newBlackout.title}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, title: e.target.value }))}
-                                    placeholder="e.g., Private Event"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="blackout-reason">Reason</Label>
-                                <Input
-                                    id="blackout-reason"
-                                    value={newBlackout.reason}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, reason: e.target.value }))}
-                                    placeholder="e.g., Staff training"
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="blackout-start-date">Start Date</Label>
-                                <Input
-                                    id="blackout-start-date"
-                                    type="date"
-                                    value={newBlackout.startDate}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, startDate: e.target.value }))}
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="blackout-end-date">End Date</Label>
-                                <Input
-                                    id="blackout-end-date"
-                                    type="date"
-                                    value={newBlackout.endDate}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, endDate: e.target.value }))}
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="blackout-start-time">Start Time</Label>
-                                <Input
-                                    id="blackout-start-time"
-                                    type="time"
-                                    value={newBlackout.startTime}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, startTime: e.target.value }))}
-                                />
-                            </div>
-                            <div>
-                                <Label htmlFor="blackout-end-time">End Time</Label>
-                                <Input
-                                    id="blackout-end-time"
-                                    type="time"
-                                    value={newBlackout.endTime}
-                                    onChange={(e) => setNewBlackout(prev => ({ ...prev, endTime: e.target.value }))}
-                                />
-                            </div>
-                        </div>
-                        <div className="flex space-x-2 mt-4">
-                            <Button onClick={createBlackout}>
-                                <Plus className="h-4 w-4 mr-2" />
-                                Create Blackout
-                            </Button>
-                            <Button variant="outline" onClick={() => setShowBlackoutForm(false)}>
-                                Cancel
-                            </Button>
-                        </div>
-                    </CardContent>
-                </Card>
-            )}
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2">
@@ -365,36 +206,6 @@ export default function AdminAvailability() {
                         </CardContent>
                     </Card>
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="text-lg">Active Blackouts</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-3">
-                                {blackouts.length === 0 ? (
-                                    <p className="text-sm text-gray-500 text-center py-4">No active blackouts</p>
-                                ) : (
-                                    blackouts.map((blackout) => (
-                                        <div key={blackout.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                            <div>
-                                                <p className="font-medium">{blackout.title}</p>
-                                                <p className="text-sm text-gray-600">
-                                                    {new Date(blackout.startDate).toLocaleDateString()} - {new Date(blackout.endDate).toLocaleDateString()}
-                                                </p>
-                                            </div>
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={() => deleteBlackout(blackout.id)}
-                                            >
-                                                <X className="h-3 w-3" />
-                                            </Button>
-                                        </div>
-                                    ))
-                                )}
-                            </div>
-                        </CardContent>
-                    </Card>
                 </div>
             </div>
         </div>
